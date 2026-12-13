@@ -1,117 +1,144 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>المنصة المتكاملة | مركز رفع الملفات</title>
-    <style>
-        :root { --primary: #3ecf8e; --dark: #1c1c1c; --error: #dc3545; }
-        body { font-family: 'Segoe UI', Tahoma, sans-serif; background: #f4f7f6; margin: 0; padding: 20px; color: #333; text-align: center; }
-        .container { max-width: 650px; margin: auto; background: white; padding: 30px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
-        .upload-card { background: #f9fffb; border: 2px dashed var(--primary); padding: 30px; border-radius: 10px; margin-bottom: 25px; }
-        button { background: var(--primary); color: white; border: none; padding: 12px 25px; border-radius: 6px; cursor: pointer; font-size: 16px; font-weight: bold; width: 100%; }
-        button:disabled { background: #ccc; cursor: not-allowed; }
-        .file-item { background: #fff; border: 1px solid #eee; margin-bottom: 10px; padding: 15px; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; }
-        .alert { padding: 15px; border-radius: 8px; margin-bottom: 20px; display: none; font-size: 14px; font-weight: bold; }
-        .alert-error { background: #fff5f5; color: var(--error); border: 1px solid #ffc1c1; }
-        .alert-success { background: #f0fff4; color: #28a745; border: 1px solid #c6f6d5; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#123b2a">
+<title>اختبار المحاضرة الثانية | الطاقة الشمسية</title>
+<style>
+:root{--green:#176b45;--dark:#123b2a;--gold:#f2b84b;--bg:#f3f7f4;--ink:#18251e;--muted:#64736a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Tahoma,Arial,sans-serif;color:var(--ink);line-height:1.7}
+.wrap{max-width:760px;margin:auto;padding:18px}
+.hero{background:linear-gradient(135deg,#123b2a,#1b7950);color:#fff;padding:25px 20px;border-radius:20px;margin:8px 0 18px}
+.hero .sun{font-size:36px}.hero h1{font-size:23px;margin:5px 0}.hero p{margin:5px 0;color:#e5f3e9}
+.panel{background:#fff;border:1px solid #e2ebe4;border-radius:16px;padding:18px;margin:14px 0;box-shadow:0 5px 18px #183c2510}
+label.field{display:block;font-weight:bold;margin:10px 0 5px}
+input[type=text]{width:100%;padding:13px;border:1px solid #cbd8ce;border-radius:10px;font:inherit}
+.qtitle{font-weight:bold;margin:0 0 12px}.number{display:inline-grid;place-items:center;background:#e7f3eb;color:var(--green);width:30px;height:30px;border-radius:50%;margin-left:7px}
+.option{display:flex;align-items:flex-start;gap:9px;border:1px solid #e0e8e2;padding:10px 12px;border-radius:11px;margin:8px 0;cursor:pointer}
+.option:has(input:checked){border-color:var(--green);background:#f0f8f2}
+.option input{margin-top:7px;accent-color:var(--green)}
+button{width:100%;border:0;border-radius:12px;padding:14px;font: bold 16px Tahoma;cursor:pointer;margin-top:10px}
+.primary{background:var(--green);color:white}.whatsapp{background:#1fa855;color:white}.secondary{background:#edf2ee;color:var(--dark)}
+button:disabled{opacity:.45;cursor:not-allowed}
+#result{display:none}.score{font-size:30px;font-weight:bold;color:var(--green);text-align:center}
+.note{font-size:13px;color:var(--muted)}.feedback{font-size:14px;margin-top:5px;color:var(--muted)}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:15px}
+</style>
 </head>
 <body>
+<div class="wrap">
+<header class="hero">
+  <div class="sun">☀️⚡</div>
+  <h1>اختبار المحاضرة الثانية</h1>
+  <p>أنواع الألواح الشمسية وكيفية اختيار اللوح المناسب</p>
+  <p>10 أسئلة تفاعلية • احصل على نتيجتك وأرسلها مباشرة عبر واتساب</p>
+</header>
 
-<div class="container">
-    <h2>مركز رفع ملفات المتدربين</h2>
-    
-    <div id="smartAlert" class="alert alert-error"></div>
+<section class="panel">
+  <label class="field" for="student">اسم المتدرب / المتدربة</label>
+  <input id="student" type="text" placeholder="اكتب اسمك هنا" maxlength="60">
+  <p class="note">أجب عن جميع الأسئلة ثم اضغط «اعرض نتيجتي».</p>
+</section>
 
-    <div class="upload-card">
-        <input type="file" id="pdfFile" accept=".pdf" style="margin-bottom: 15px; width: 100%;">
-        <button id="uploadBtn" onclick="smartUpload()">رفع الملف ومعالجة المشاكل تلقائياً</button>
-        <p id="uploadStatus" style="font-size: 13px; margin-top: 10px;"></p>
-    </div>
+<form id="quiz">
+<section class="panel">
+<p class="qtitle"><span class="number">1</span>ما وظيفة اللوح الشمسي؟</p>
+<label class="option"><input type="radio" name="q1" value="0"> تخزين الكهرباء فقط</label>
+<label class="option"><input type="radio" name="q1" value="1"> تحويل ضوء الشمس إلى كهرباء</label>
+<label class="option"><input type="radio" name="q1" value="0"> تحويل الكهرباء إلى حرارة</label>
+</section>
+<section class="panel">
+<p class="qtitle"><span class="number">2</span>أي نوع من الألواح يستقبل الضوء من الوجهين؟</p>
+<label class="option"><input type="radio" name="q2" value="0"> Monocrystalline</label>
+<label class="option"><input type="radio" name="q2" value="0"> Polycrystalline</label>
+<label class="option"><input type="radio" name="q2" value="1"> Bifacial</label>
+</section>
+<section class="panel">
+<p class="qtitle"><span class="number">3</span>ما اللون الشائع للألواح أحادية البلورة؟</p>
+<label class="option"><input type="radio" name="q3" value="1"> الأسود</label>
+<label class="option"><input type="radio" name="q3" value="0"> الأزرق</label>
+<label class="option"><input type="radio" name="q3" value="0"> الأبيض</label>
+</section>
+<section class="panel">
+<p class="qtitle"><span class="number">4</span>ماذا يعني الرمز Pmax في بيانات اللوح؟</p>
+<label class="option"><input type="radio" name="q4" value="0"> جهد الدائرة المفتوحة</label>
+<label class="option"><input type="radio" name="q4" value="1"> القدرة القصوى</label>
+<label class="option"><input type="radio" name="q4" value="0"> تيار القصر</label>
+</section>
+<section class="panel">
+<p class="qtitle"><span class="number">5</span>ماذا يعني الرمز Voc؟</p>
+<label class="option"><input type="radio" name="q5" value="1"> جهد الدائرة المفتوحة</label>
+<label class="option"><input type="radio" name="q5" value="0"> تيار التشغيل</label>
+<label class="option"><input type="radio" name="q5" value="0"> القدرة الاسمية</label>
+</section>
+<section class="panel">
+<p class="qtitle"><span class="number">6</span>إذا كانت قدرة اللوح 550 واط وجهد تشغيله 42 فولت، فما تيار التشغيل التقريبي؟</p>
+<label class="option"><input type="radio" name="q6" value="0"> 8 أمبير</label>
+<label class="option"><input type="radio" name="q6" value="1"> 13.1 أمبير</label>
+<label class="option"><input type="radio" name="q6" value="0"> 42 أمبير</label>
+</section>
+<section class="panel">
+<p class="qtitle"><span class="number">7</span>أي عامل من الآتي قد يقلل إنتاج اللوح بسبب حجب جزء من أشعة الشمس؟</p>
+<label class="option"><input type="radio" name="q7" value="0"> اتجاه الرياح</label>
+<label class="option"><input type="radio" name="q7" value="1"> الظلال</label>
+<label class="option"><input type="radio" name="q7" value="0"> لون إطار اللوح</label>
+</section>
+<section class="panel">
+<p class="qtitle"><span class="number">8</span>ماذا يحدث غالباً لقدرة الخلايا الشمسية عند ارتفاع حرارتها كثيراً؟</p>
+<label class="option"><input type="radio" name="q8" value="0"> تزداد دائماً</label>
+<label class="option"><input type="radio" name="q8" value="1"> تنخفض غالباً</label>
+<label class="option"><input type="radio" name="q8" value="0"> تتحول إلى تيار متردد</label>
+</section>
+<section class="panel">
+<p class="qtitle"><span class="number">9</span>كم لوحاً بقدرة 550 واط نحتاج للحصول على قدرة اسمية 2200 واط؟</p>
+<label class="option"><input type="radio" name="q9" value="0"> لوحان</label>
+<label class="option"><input type="radio" name="q9" value="0"> ثلاثة ألواح</label>
+<label class="option"><input type="radio" name="q9" value="1"> أربعة ألواح</label>
+</section>
+<section class="panel">
+<p class="qtitle"><span class="number">10</span>قبل توصيل الألواح بالمنظومة، ما الأمر المهم الذي يجب التأكد منه؟</p>
+<label class="option"><input type="radio" name="q10" value="1"> توافق جهد وتيار الألواح مع المنظم والإنفرتر</label>
+<label class="option"><input type="radio" name="q10" value="0"> أن تكون جميع الألواح من اللون نفسه فقط</label>
+<label class="option"><input type="radio" name="q10" value="0"> زيادة عدد الأسلاك دون حساب</label>
+</section>
+<button class="primary" type="submit">اعرض نتيجتي</button>
+</form>
 
-    <h3>الملفات المرفوعة:</h3>
-    <div id="fileList">جاري جلب البيانات...</div>
+<section class="panel" id="result" aria-live="polite">
+  <h2 style="text-align:center;margin-top:0">نتيجة الاختبار 🎉</h2>
+  <div class="score" id="score"></div>
+  <p id="summary" style="text-align:center"></p>
+  <p class="note">اضغط الزر أدناه لفتح واتساب برسالة تحتوي على اسمك ودرجتك. راجع الرسالة ثم اضغط إرسال.</p>
+  <button class="whatsapp" id="send">إرسال النتيجة إلى المدرب عبر واتساب</button>
+  <button class="secondary" type="button" onclick="location.reload()">إعادة الاختبار</button>
+</section>
+<footer>إعداد وتقديم: محمد طه عطا المنان<br>منصة البرامج التخصصية</footer>
 </div>
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <script>
-    // بياناتك المؤكدة 100% من الصور
-    const CONFIG = {
-        URL: 'https://hsqslvtoofhcuzxmswkh.supabase.co',
-        KEY: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhzcXNsdnRvb2ZoY3V6eG1zd2toIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzM3OTI3NzYsImV4cCI6MjA4OTM2ODc3Nn0.aHYycJNUXk4arZc0ktvbwcjT4kfwF-enUxnDsQr0S3M',
-        BUCKET: 'pdfs'
-    };
-
-    const supabaseClient = supabase.createClient(CONFIG.URL, CONFIG.KEY);
-
-    // دالة اكتشاف وحل المشكلة تلقائياً
-    async function smartUpload() {
-        const fileInput = document.getElementById('pdfFile');
-        const file = fileInput.files[0];
-        const btn = document.getElementById('uploadBtn');
-        const alertBox = document.getElementById('smartAlert');
-        const status = document.getElementById('uploadStatus');
-
-        if (!file) return alert("يرجى اختيار ملف PDF");
-
-        btn.disabled = true;
-        alertBox.style.display = 'none';
-        status.innerText = "جاري التحقق والرفع...";
-
-        // توليد اسم نظيف للملف (بدون رموز غريبة قد تسبب فشل الرفع)
-        const cleanName = `${Date.now()}_${file.name.replace(/\s+/g, '_')}`;
-
-        const { data, error } = await supabaseClient.storage
-            .from(CONFIG.BUCKET)
-            .upload(cleanName, file, { cacheControl: '3600', upsert: true });
-
-        if (error) {
-            alertBox.style.display = 'block';
-            console.error("Error Detail:", error);
-
-            // تحليل الخطأ وحله للمستخدم
-            if (error.message.includes("Invalid key")) {
-                alertBox.innerHTML = "❌ خطأ في المفتاح: النسخ من المتصفح كان غير مكتمل. لقد قمت بتصحيحه الآن في هذا الكود.";
-            } else if (error.message.includes("row-level security") || error.status == 403) {
-                alertBox.innerHTML = "⚠️ مشكلة تصاريح: يرجى العودة لصفحة Policies في Supabase والتأكد من الضغط على زر Save Policy الأخضر.";
-            } else {
-                alertBox.innerHTML = "❌ خطأ تقني: " + error.message;
-            }
-            status.innerText = "";
-        } else {
-            alertBox.style.display = 'block';
-            alertBox.className = "alert alert-success";
-            alertBox.innerHTML = "✅ تم الرفع بنجاح وتجاوز جميع العقبات!";
-            status.innerText = "";
-            loadFiles();
-        }
-        btn.disabled = false;
-    }
-
-    async function loadFiles() {
-        const { data, error } = await supabaseClient.storage.from(CONFIG.BUCKET).list();
-        const listDiv = document.getElementById('fileList');
-        
-        if (error) {
-            listDiv.innerHTML = "فشل تحميل القائمة. تأكد من أن المجلد 'pdfs' عام (Public).";
-            return;
-        }
-
-        listDiv.innerHTML = data.length === 0 ? "لا توجد ملفات حالياً." : "";
-        data.forEach(file => {
-            const { data: { publicUrl } } = supabaseClient.storage.from(CONFIG.BUCKET).getPublicUrl(file.name);
-            listDiv.innerHTML += `
-                <div class="file-item">
-                    <span>📄 ${file.name}</span>
-                    <a href="${publicUrl}" target="_blank" style="color:#007bff; text-decoration:none; font-weight:bold;">فتح الملف</a>
-                </div>`;
-        });
-    }
-
-    window.onload = loadFiles;
+const form=document.getElementById('quiz');
+let finalScore=0, studentName='';
+form.addEventListener('submit',function(e){
+  e.preventDefault();
+  studentName=document.getElementById('student').value.trim();
+  if(!studentName){alert('من فضلك اكتب اسمك أولاً.');document.getElementById('student').focus();return;}
+  const data=new FormData(form);
+  let answered=0,score=0;
+  for(let i=1;i<=10;i++){if(data.has('q'+i)){answered++;score+=Number(data.get('q'+i));}}
+  if(answered<10){alert('أجب عن جميع الأسئلة أولاً. أجبت عن '+answered+' من 10.');return;}
+  finalScore=score;
+  document.getElementById('score').textContent=score+' / 10';
+  let msg=score>=9?'ممتاز! فهمك للمحاضرة رائع.':score>=7?'جيد جداً! واصل التعلم والمراجعة.':score>=5?'مستوى جيد، راجع النقاط التي تحتاج إلى تقوية.':'لا تتوقف! راجع المحاضرة وحاول مرة أخرى.';
+  document.getElementById('summary').textContent=studentName+'، '+msg;
+  form.style.display='none';
+  document.getElementById('result').style.display='block';
+  document.getElementById('result').scrollIntoView({behavior:'smooth'});
+});
+document.getElementById('send').addEventListener('click',function(){
+  const message='نتيجة اختبار المحاضرة الثانية – الطاقة الشمسية%0Aاسم المتدرب: '+encodeURIComponent(studentName)+'%0Aالدرجة: '+finalScore+' من 10%0Aالموضوع: أنواع الألواح الشمسية وكيفية اختيار اللوح المناسب%0Aمنصة البرامج التخصصية';
+  const phone='249999240574';
+  window.open('https://wa.me/'+phone+'?text='+message,'_blank');
+});
 </script>
-
 </body>
 </html>
