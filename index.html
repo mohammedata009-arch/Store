@@ -4,285 +4,199 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>اختبار البطاريات الشمسية</title>
+<title>اختبار الطاقة الشمسية - المحاضرة السادسة</title>
 <style>
+:root{--navy:#092b45;--blue:#087eaa;--cyan:#18c5d8;--gold:#ffbd32;--green:#159b68;--red:#d94a52}
 *{box-sizing:border-box}
-body{
- margin:0;font-family:Tahoma,Arial,sans-serif;
- background:linear-gradient(145deg,#062b35,#075b52,#123c55);
- color:#fff;padding:15px;min-height:100vh
-}
-.container{max-width:650px;margin:auto}
-.header{
- text-align:center;padding:25px 12px;
- background:linear-gradient(120deg,#f6b900,#ff7900);
- border-radius:20px;color:#17333a;
- box-shadow:0 5px 20px #0005
-}
-.header h1{margin:8px 0;font-size:25px}
-.header p{margin:5px}
-.card{
- background:#ffffff12;border:1px solid #ffffff30;
- padding:20px;border-radius:18px;margin-top:18px;
- box-shadow:0 5px 18px #0003
-}
-input{
- width:100%;padding:14px;border-radius:10px;
- border:2px solid #f6b900;font-size:16px;margin:10px 0
-}
-button{
- border:0;border-radius:12px;padding:13px 18px;
- font-size:16px;font-weight:bold;cursor:pointer;
- transition:.2s
-}
-button:active{transform:scale(.97)}
-.start,.next,.send{
- background:#ffbd00;color:#17333a;width:100%;margin-top:14px
-}
-.option{
- display:block;width:100%;text-align:right;
- background:#ffffff16;color:white;
- border:1px solid #ffffff35;margin:10px 0;
- padding:15px;line-height:1.5
-}
-.option:hover{background:#ffffff30}
-.option.correct{background:#168d55;border-color:#65ffac}
-.option.wrong{background:#b83232;border-color:#ff8888}
-.option:disabled{cursor:default}
-.progress{
- background:#ffffff30;height:10px;border-radius:20px;
- overflow:hidden;margin:15px 0
-}
-.bar{height:100%;background:#ffbd00;width:0%;transition:.3s}
-.small{color:#d8efeb;font-size:14px}
-#feedback{font-weight:bold;text-align:center;margin:15px 0}
-#result{text-align:center;display:none}
-.score{font-size:48px;color:#ffca28;font-weight:bold}
+body{margin:0;font-family:Tahoma,Arial;background:linear-gradient(145deg,#e7f8fc,#fff8e7);color:var(--navy);padding:18px}
+.wrap{max-width:720px;margin:auto}
+header{background:linear-gradient(135deg,#07304d,#087eaa);color:white;border-radius:24px;padding:24px 15px;text-align:center}
+header h1{margin:8px}
+.tag{display:inline-block;background:#ffbd32;color:#17334a;padding:7px 14px;border-radius:30px;font-weight:bold}
+.panel{background:white;border-radius:20px;padding:20px;margin-top:17px;box-shadow:0 8px 24px #0b527315}
+.topline{display:flex;justify-content:space-between;font-weight:bold}
+.track{height:10px;background:#e5eff2;border-radius:20px;margin:14px 0 20px;overflow:hidden}
+.bar{height:100%;width:0;background:linear-gradient(90deg,#18c5d8,#ffbd32);transition:.3s}
+.question{font-size:20px;line-height:1.7;font-weight:bold;margin:8px 0 18px}
+.options{display:grid;gap:11px}
+.option{width:100%;border:2px solid #dcecf1;background:#f8fcfd;color:#12394e;padding:14px;border-radius:14px;text-align:right;font-size:16px;cursor:pointer;font-family:inherit}
+.option:disabled{opacity:1}
+.option.correct{background:#e5f8ef;border-color:var(--green);color:#086342}
+.option.wrong{background:#fff0f0;border-color:var(--red);color:#9c2931}
+.feedback{display:none;margin-top:15px;padding:13px;border-radius:13px;line-height:1.6;font-weight:bold}
+.feedback.show{display:block}
+.feedback.good{background:#e8f8ef;color:#086342}
+.feedback.bad{background:#fff1ed;color:#9b3a2b}
+button.main{border:0;background:linear-gradient(135deg,#087eaa,#13b6c7);color:white;border-radius:13px;padding:13px 20px;font-size:16px;font-weight:bold;cursor:pointer;font-family:inherit;width:100%;margin-top:15px}
+button:disabled{opacity:.45}
+.small{font-size:13px;color:#638092;text-align:center;line-height:1.6}
+.result{text-align:center}
+.score{font-size:48px;font-weight:900;color:#087eaa;margin:12px}
+.medal{font-size:52px}
+.whatsapp{display:block;text-decoration:none;background:#159b68;color:white;padding:15px;border-radius:14px;font-weight:bold;margin-top:15px}
 .hidden{display:none}
-.footer{text-align:center;color:#c8e7df;margin:22px 0}
+footer{text-align:center;color:#66808c;font-size:13px;padding:20px}
 </style>
 </head>
 <body>
-<div class="container">
+<div class="wrap">
+<header>
+<div style="font-size:34px">☀️ ⚡ 🔋</div>
+<h1>اختبار الطاقة الشمسية</h1>
+<p>المحاضرة السادسة: منظمات الشحن الشمسي</p>
+<span class="tag">10 أسئلة تفاعلية</span>
+</header>
 
-<div class="header">
- <div style="font-size:48px">☀️🔋⚡</div>
- <h1>اختبار المحاضرة الخامسة</h1>
- <h3>البطاريات الشمسية</h3>
- <p>كورس تصميم وتركيب وتوصيل منظومات الطاقة الشمسية</p>
+<section class="panel" id="quiz">
+<div class="topline">
+<span id="counter"></span>
+<span id="points">⭐ 0 نقطة</span>
 </div>
+<div class="track"><div class="bar" id="bar"></div></div>
+<div class="question" id="question"></div>
+<div class="options" id="options"></div>
+<div class="feedback" id="feedback"></div>
+<button class="main" id="next" disabled>السؤال التالي ←</button>
+<p class="small">اختر إجابة واحدة، وستظهر لك نتيجة إجابتك مباشرة.</p>
+</section>
 
-<div class="card" id="welcome">
- <h2>🎓 أهلاً بك في الاختبار</h2>
- <p>اختبر معلوماتك حول البطاريات الشمسية وتوصيلها وحساب سعتها.</p>
- <label>✍️ اكتب اسمك:</label>
- <input id="student" placeholder="الاسم الكامل">
- <p class="small">📌 عدد الأسئلة: 10 أسئلة</p>
- <p class="small">🏆 الدرجة النهائية: 10 درجات</p>
- <button class="start" onclick="startQuiz()">🚀 ابدأ الاختبار</button>
-</div>
+<section class="panel result hidden" id="result">
+<div class="medal" id="medal">🏆</div>
+<h2 id="message"></h2>
+<div class="score" id="score"></div>
+<p id="details"></p>
+<a class="whatsapp" id="send" href="#" target="_blank">
+📲 إرسال نتيجتي للمدرب عبر واتساب
+</a>
+<button class="main" onclick="restart()">🔄 إعادة الاختبار</button>
+<p class="small">اضغط إرسال داخل واتساب لإيصال النتيجة.</p>
+</section>
 
-<div class="card hidden" id="quiz">
- <div style="display:flex;justify-content:space-between">
-  <b id="counter">السؤال 1 من 10</b>
-  <b id="points">⭐ 0</b>
- </div>
- <div class="progress"><div class="bar" id="bar"></div></div>
- <h3 id="question"></h3>
- <div id="options"></div>
- <div id="feedback"></div>
- <button class="next hidden" id="next" onclick="nextQuestion()">السؤال التالي ←</button>
-</div>
-
-<div class="card" id="result">
- <div style="font-size:55px" id="medal">🏆</div>
- <h2>انتهى الاختبار بنجاح!</h2>
- <p id="studentName"></p>
- <div class="score" id="score">0/10</div>
- <h3 id="message"></h3>
- <p id="percentage"></p>
- <div id="review" style="text-align:right"></div>
- <button class="send" onclick="sendWhatsApp()">📲 إرسال النتيجة إلى المدرب</button>
- <button class="start" onclick="location.reload()">🔄 إعادة الاختبار</button>
-</div>
-
-<div class="footer">
- ⚡ منصة البرامج التخصصية<br>
- المدرب: محمد طه عطا المنان
-</div>
+<footer>
+إعداد وتقديم: المدرب محمد طه عطا المنان<br>
+منصة البرامج التخصصية ☀️
+</footer>
 </div>
 
 <script>
 const questions=[
-{
- q:"ما الوظيفة الأساسية للبطارية الشمسية؟",
- a:["تحويل ضوء الشمس إلى حرارة","تخزين الطاقة الكهربائية لاستخدامها لاحقاً","زيادة قوة أشعة الشمس","تشغيل الألواح"],
- c:1,e:"البطارية تخزن الكهرباء لاستخدامها عند الحاجة."
-},
-{
- q:"ما وحدة قياس سعة البطارية؟",
- a:["الفولت فقط","الواط","أمبير ساعة Ah","الكيلوغرام"],
- c:2,e:"تقاس سعة البطارية بالأمبير ساعة."
-},
-{
- q:"ما الطاقة الاسمية لبطارية 12V – 200Ah؟",
- a:["1200Wh","2400Wh","200Wh","4000Wh"],
- c:1,e:"12 × 200 = 2400Wh."
-},
-{
- q:"ماذا يحدث عند توصيل بطاريتين 12V – 200Ah على التوالي؟",
- a:["12V – 400Ah","24V – 200Ah","24V – 400Ah","6V – 200Ah"],
- c:1,e:"التوالي يضاعف الجهد ويبقي السعة كما هي."
-},
-{
- q:"ماذا يحدث عند توصيل بطاريتين 12V – 200Ah على التوازي؟",
- a:["24V – 200Ah","6V – 400Ah","12V – 400Ah","24V – 400Ah"],
- c:2,e:"التوازي يزيد السعة ويبقي الجهد كما هو."
-},
-{
- q:"ما الميزة الشائعة لبطاريات LiFePO4؟",
- a:["عمر تشغيلي أطول عادةً","تحتاج إلى تفريغ كامل دائماً","لا تحتاج إلى أي حماية","لا تخزن الكهرباء"],
- c:0,e:"بطاريات LiFePO4 تتميز بعمر تشغيلي طويل وعمق تفريغ أكبر عادةً."
-},
-{
- q:"ما وظيفة نظام BMS في بطاريات الليثيوم؟",
- a:["زيادة أشعة الشمس","إدارة البطارية وحمايتها ومراقبة خلاياها","تغيير لون البطارية","تشغيل الأجهزة مباشرة"],
- c:1,e:"نظام BMS يراقب البطارية ويوفر وظائف الحماية."
-},
-{
- q:"إذا كانت البطارية 12V – 200Ah ونسبة التفريغ المسموحة 50%، فما الطاقة القابلة للاستخدام؟",
- a:["2400Wh","600Wh","1200Wh","200Wh"],
- c:2,e:"12 × 200 × 0.50 = 1200Wh."
-},
-{
- q:"من وسائل المحافظة على البطارية الشمسية:",
- a:["تجاوز جهد الشحن المحدد","استخدام منظم شحن مناسب","ترك البطارية تفرغ بالكامل دائماً","خلط أنواع البطاريات عشوائياً"],
- c:1,e:"منظم الشحن المناسب يساعد على حماية البطارية."
-},
-{
- q:"منزل يحتاج إلى 3000Wh يومياً، ولدينا بطاريات 12V – 200Ah بتفريغ مسموح 50%. كم بطارية نحتاج؟",
- a:["بطارية واحدة","بطاريتان","3 بطاريات","4 بطاريات"],
- c:2,e:"كل بطارية توفر 1200Wh، و3000 ÷ 1200 = 2.5، لذلك نحتاج 3 بطاريات."
-}
+{q:"ما الوظيفة الأساسية لمنظم الشحن الشمسي؟",o:["تنظيم شحن البطارية وحمايتها","توليد الكهرباء من الشمس","تخزين الطاقة داخل البطارية","تحويل DC إلى AC"],a:0,why:"منظم الشحن يتحكم في جهد وتيار الشحن ويحمي البطارية."},
+{q:"أي منظم يتتبع نقطة القدرة القصوى للألواح؟",o:["PWM","MPPT","قاطع DC","منظم أحمال AC"],a:1,why:"MPPT يتتبع نقطة القدرة القصوى للألواح."},
+{q:"ماذا تعني MPPT؟",o:["Maximum Power Point Tracking","Main Panel Power Transfer","Minimum Power Point Tracking","Maximum Panel Protection Technology"],a:0,why:"الاسم الصحيح هو Maximum Power Point Tracking."},
+{q:"منظومة قدرتها 1000W وبطاريتها 24V. ما التيار التقريبي وفق I=P÷V؟",o:["24A","41.67A","50A","100A"],a:1,why:"1000 ÷ 24 = 41.67 أمبير تقريباً."},
+{q:"أي معلومة مهمة عند اختيار منظم الشحن؟",o:["لون البطارية","شكل إطار اللوح","أقصى جهد دخل للمنظم","اسم الشركة فقط"],a:2,why:"يجب الالتزام بأقصى جهد دخل مسموح به للمنظم."},
+{q:"أي عبارة تصف منظم PWM؟",o:["غالباً أقل تكلفة وأبسط","يتتبع نقطة القدرة القصوى دائماً","يحوّل DC إلى AC","يعمل دون توافق جهد البطارية"],a:0,why:"PWM أبسط وأقل تكلفة غالباً."},
+{q:"ما الترتيب الشائع للتوصيل في كثير من منظمات الشحن؟",o:["الألواح أولاً ثم البطارية","البطارية أولاً ثم الألواح","الإنفرتر أولاً","الأحمال أولاً"],a:1,why:"غالباً توصل البطارية أولاً، مع ضرورة اتباع دليل الشركة."},
+{q:"هل يجوز تجاوز أقصى جهد دخل للمنظم؟",o:["نعم إذا كانت البطارية كبيرة","نعم في الأيام المشمسة","لا، يجب الالتزام بحد الجهد","نعم إذا كان MPPT"],a:2,why:"تجاوز الحد الأقصى للجهد قد يتلف المنظم."},
+{q:"لدينا 4 ألواح قدرة كل واحد 500W. ما القدرة الإجمالية؟",o:["1000W","1500W","2000W","2500W"],a:2,why:"4 × 500 = 2000 واط."},
+{q:"إذا كانت قدرة الألواح 2000W وجهد البطارية 48V، فما التيار التقريبي؟",o:["20.83A","41.67A","48A","50A"],a:1,why:"2000 ÷ 48 = 41.67 أمبير تقريباً."}
 ];
 
-let index=0,score=0,answers=[],locked=false;
-let name="";
+let index=0,score=0,locked=false;
+const $=id=>document.getElementById(id);
 
-function sound(correct){
- try{
- const ctx=new (window.AudioContext||window.webkitAudioContext)();
- const osc=ctx.createOscillator();
- const gain=ctx.createGain();
- osc.connect(gain);gain.connect(ctx.destination);
- osc.type="sine";
- osc.frequency.value=correct?880:220;
- gain.gain.setValueAtTime(.18,ctx.currentTime);
- gain.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.35);
- osc.start();osc.stop(ctx.currentTime+.35);
- }catch(e){}
+function beep(){
+try{
+const C=window.AudioContext||window.webkitAudioContext;
+if(!C)return;
+const c=new C();
+[660,880].forEach((f,i)=>{
+const o=c.createOscillator(),g=c.createGain();
+o.frequency.value=f;
+g.gain.setValueAtTime(.001,c.currentTime+i*.13);
+g.gain.exponentialRampToValueAtTime(.16,c.currentTime+i*.13+.025);
+g.gain.exponentialRampToValueAtTime(.001,c.currentTime+i*.13+.18);
+o.connect(g);g.connect(c.destination);
+o.start(c.currentTime+i*.13);
+o.stop(c.currentTime+i*.13+.2);
+});
+}catch(e){}
 }
 
-function startQuiz(){
- name=document.getElementById("student").value.trim();
- if(!name){alert("من فضلك اكتب اسمك أولاً");return}
- document.getElementById("welcome").classList.add("hidden");
- document.getElementById("quiz").classList.remove("hidden");
- showQuestion();
+function render(){
+locked=false;
+const q=questions[index];
+$("counter").textContent=`السؤال ${index+1} من 10`;
+$("points").textContent=`⭐ ${score} نقطة`;
+$("bar").style.width=(index/10*100)+"%";
+$("question").textContent=q.q;
+$("options").innerHTML="";
+$("feedback").className="feedback";
+$("feedback").textContent="";
+
+q.o.forEach((t,i)=>{
+const b=document.createElement("button");
+b.className="option";
+b.textContent=["أ) ","ب) ","ج) ","د) "][i]+t;
+b.onclick=()=>choose(i);
+$("options").appendChild(b);
+});
+
+$("next").disabled=true;
+$("next").textContent=index===9?"عرض النتيجة 🏆":"السؤال التالي ←";
 }
 
-function showQuestion(){
- locked=false;
- let q=questions[index];
- document.getElementById("counter").textContent=
- "السؤال "+(index+1)+" من "+questions.length;
- document.getElementById("points").textContent="⭐ "+score;
- document.getElementById("bar").style.width=
- (index/questions.length*100)+"%";
- document.getElementById("question").textContent=q.q;
- document.getElementById("feedback").textContent="";
- document.getElementById("next").classList.add("hidden");
- let box=document.getElementById("options");
- box.innerHTML="";
- q.a.forEach((answer,i)=>{
- let b=document.createElement("button");
- b.className="option";
- b.textContent=["أ) ","ب) ","ج) ","د) "][i]+answer;
- b.onclick=()=>choose(i,b);
- box.appendChild(b);
- });
+function choose(i){
+if(locked)return;
+locked=true;
+const q=questions[index],ok=i===q.a;
+if(ok){score++;beep();}
+
+[...$("options").children].forEach((b,n)=>{
+b.disabled=true;
+if(n===q.a)b.classList.add("correct");
+else if(n===i)b.classList.add("wrong");
+});
+
+const f=$("feedback");
+f.className="feedback show "+(ok?"good":"bad");
+f.textContent=(ok?"🌟 إجابة صحيحة! أحسنت. ":"💡 إجابة غير صحيحة. ")+q.why;
+$("points").textContent=`⭐ ${score} نقطة`;
+$("next").disabled=false;
 }
 
-function choose(choice,btn){
- if(locked)return;
- locked=true;
- let q=questions[index];
- let correct=choice===q.c;
- if(correct)score++;
- answers.push({
- question:q.q,
- selected:q.a[choice],
- correct:q.a[q.c],
- ok:correct
- });
- document.querySelectorAll(".option").forEach((b,i)=>{
- b.disabled=true;
- if(i===q.c)b.classList.add("correct");
- if(i===choice&&!correct)b.classList.add("wrong");
- });
- sound(correct);
- document.getElementById("feedback").innerHTML=correct?
- "🎉 إجابة صحيحة! أحسنت<br>"+q.e:
- "❌ إجابة غير صحيحة<br>الإجابة الصحيحة: "+q.a[q.c]+"<br>"+q.e;
- document.getElementById("points").textContent="⭐ "+score;
- document.getElementById("next").textContent=
- index===questions.length-1?"🏆 عرض النتيجة":"السؤال التالي ←";
- document.getElementById("next").classList.remove("hidden");
-}
-
-function nextQuestion(){
- index++;
- if(index<questions.length)showQuestion();
- else finish();
-}
+$("next").onclick=()=>{
+if(!locked)return;
+if(index<9){index++;render();}
+else finish();
+};
 
 function finish(){
- document.getElementById("quiz").classList.add("hidden");
- let r=document.getElementById("result");
- r.style.display="block";
- let percent=score*10;
- document.getElementById("studentName").textContent="الطالب: "+name;
- document.getElementById("score").textContent=score+"/10";
- document.getElementById("percentage").textContent="النسبة: "+percent+"%";
- let msg,medal;
- if(score>=9){msg="ممتاز! مهندس المستقبل ⚡";medal="🏆"}
- else if(score>=7){msg="أحسنت! مستوى رائع 👏";medal="🥇"}
- else if(score>=5){msg="جيد، واصل التعلم 💪";medal="🥈"}
- else{msg="لا تستسلم، راجع المحاضرة وحاول مجدداً 📚";medal="🌱"}
- document.getElementById("message").textContent=msg;
- document.getElementById("medal").textContent=medal;
- let review=document.getElementById("review");
- review.innerHTML="<h3>📋 مراجعة الإجابات</h3>";
- answers.forEach((a,i)=>{
- review.innerHTML+=`<p>${i+1}. ${a.ok?"✅":"❌"} ${a.question}<br>
- <small>إجابتك: ${a.selected}</small></p>`;
- });
- document.getElementById("bar").style.width="100%";
+$("quiz").classList.add("hidden");
+$("result").classList.remove("hidden");
+
+let pct=score*10;
+$("medal").textContent=score>=9?"🏆":score>=7?"🥇":score>=5?"👏":"💪";
+$("score").textContent=`${score} / 10`;
+$("message").textContent=
+score>=9?"ممتاز! مهندس مبدع 🌟":
+score>=7?"أداء رائع! واصل التقدم 👏":
+score>=5?"جيد! راجع المحاضرة وحاول مجدداً":
+"لا تستسلم! الممارسة تصنع الفرق 💪";
+
+$("details").textContent=
+`حصلت على ${pct}% وأجبت إجابة صحيحة عن ${score} أسئلة من أصل 10.`;
+
+const msg=`☀️ نتيجة اختبار المحاضرة السادسة - منظمات الشحن الشمسي
+الاسم: متدرب كورس الطاقة الشمسية
+الدرجة: ${score}/10
+النسبة: ${pct}%
+التقييم: ${$("message").textContent}
+منصة البرامج التخصصية
+المدرب: محمد طه عطا المنان`;
+
+$("send").href=
+"https://wa.me/249999240574?text="+encodeURIComponent(msg);
 }
 
-function sendWhatsApp(){
- let msg="☀️ نتيجة اختبار المحاضرة الخامسة - البطاريات الشمسية\n"+
- "👤 اسم الطالب: "+name+"\n"+
- "🏆 الدرجة: "+score+"/10\n"+
- "📊 النسبة: "+(score*10)+"%\n"+
- "━━━━━━━━━━━━\n";
- answers.forEach((a,i)=>{
- msg+=(i+1)+". "+(a.ok?"✅ صحيحة":"❌ خاطئة")+"\n";
- });
- msg+="\n🎓 كورس الطاقة الشمسية\nالمدرب: محمد طه عطا المنان";
- let url="https://wa.me/249999240574?text="+encodeURIComponent(msg);
- window.open(url,"_blank");
+function restart(){
+index=0;score=0;
+$("result").classList.add("hidden");
+$("quiz").classList.remove("hidden");
+render();
 }
+
+render();
 </script>
 </body>
 </html>
